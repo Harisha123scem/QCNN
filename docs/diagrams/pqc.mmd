@@ -1,0 +1,8 @@
+flowchart TD
+  P[2x2 patch -> 4 pixels] --> Q[Angle encoding via RY gates]
+  Q --> R{PQC mode}
+  R -->|trainable| S[StronglyEntanglingLayers(weights)]
+  R -->|random| T[RandomLayers(fixed)]
+  S --> U[Measure <Z> on each wire]
+  T --> U
+  U --> V[Return n_qubits expectation values]

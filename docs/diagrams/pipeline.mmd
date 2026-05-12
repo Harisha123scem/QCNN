@@ -1,0 +1,7 @@
+flowchart LR
+  A[Raw Images (Train/Val/Test)] --> B[Preprocessing: resize -> grayscale -> normalize]
+  B --> C[Quanv: scan non-overlapping 2x2 patches]
+  C --> D[PQC (per-patch) -> expectation values]
+  D --> E[Quantum Feature Map (14x14xn_qubits)]
+  E --> F[Classical Backbone: Conv/BN/Pool -> Dense -> Output]
+  F --> G[Predictions / Probabilities / Metrics]

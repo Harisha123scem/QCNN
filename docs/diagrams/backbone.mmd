@@ -1,0 +1,11 @@
+graph LR
+  Input[Quantum Feature Map (14x14xn_qubits)] --> Conv1[Conv2D(32,3,same) + ReLU]
+  Conv1 --> BN1[BatchNormalization]
+  BN1 --> Conv2[Conv2D(64,3,same) + ReLU]
+  Conv2 --> BN2[BatchNormalization]
+  BN2 --> Pool[MaxPooling2D(2,2)]
+  Pool --> Drop[Dropout(0.3)]
+  Drop --> Flat[Flatten()]
+  Flat --> Dense1[Dense(128) + ReLU]
+  Dense1 --> Drop2[Dropout(0.5)]
+  Drop2 --> Out[Dense(num_classes) + Softmax]
